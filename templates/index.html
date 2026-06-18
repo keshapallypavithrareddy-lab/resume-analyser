@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Resume Analyzer</h1>
+
+    <form method="POST">
+
+        <textarea
+            name="resume"
+            placeholder="Paste Resume Here..."
+            required></textarea>
+
+        <textarea
+            name="job"
+            placeholder="Paste Job Description Here..."
+            required></textarea>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+    {% if score is not none %}
+
+    <div class="dashboard">
+
+        <h2>ATS Match Score</h2>
+
+        <div class="score">
+            {{ score }}%
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar"
+                >
+            </div>
+        </div>
+
+        <h3>{{ status }}</h3>
+
+        <div class="card">
+
+            <h2>✅ Skills Found</h2>
+
+            <ul>
+                {% for skill in matched_skills %}
+                <li>{{ skill.title() }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>❌ Missing Skills</h2>
+
+            <ul>
+                {% for skill in missing_skills %}
+                <li>{{ skill.title() }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>📈 Recommendations</h2>
+
+            <ul>
+                {% for rec in recommendations %}
+                <li>{{ rec }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
